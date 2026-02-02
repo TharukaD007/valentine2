@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Question</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffb3c1 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #ff1493;
+            font-size: clamp(1.5em, 5vw, 2.5em);
+            margin-bottom: 30px;
+            animation: pulse 2s ease-in-out infinite;
+            padding: 0 10px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .heart {
+            font-size: clamp(3em, 8vw, 4em);
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            min-height: 80px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: clamp(1em, 3vw, 1.2em);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+            touch-action: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff1493 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+            position: relative;
+            min-width: 120px;
+        }
+
+        #yesBtn:hover, #yesBtn:active {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 20, 147, 0.6);
+        }
+
+        #noBtn {
+            background: #e0e0e0;
+            color: #666;
+            position: relative;
+            transition: all 0.3s ease;
+            min-width: 100px;
+        }
+
+        #noBtn:hover {
+            background: #d0d0d0;
+        }
+
+        #noBtn.moving {
+            position: fixed;
+            z-index: 100;
+        }
+
+        .celebration {
+            display: none;
+        }
+
+        .celebration.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .celebration h2 {
+            color: #ff1493;
+            font-size: clamp(2em, 6vw, 3em);
+            margin-bottom: 20px;
+        }
+
+        .celebration p {
+            font-size: clamp(1.1em, 4vw, 1.3em);
+            color: #666;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .hearts-fall {
+            position: fixed;
+            top: -10%;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 2em;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .gif-container {
+            margin-top: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 15px;
+            }
+
+            .buttons {
+                gap: 10px;
+            }
+
+            button {
+                padding: 12px 30px;
+                min-width: 100px;
+            }
+
+            #yesBtn {
+                min-width: 110px;
+            }
+
+            #noBtn {
+                min-width: 90px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 25px 15px;
+                border-radius: 20px;
+            }
+
+            button {
+                padding: 10px 25px;
+            }
+
+            .gif-container {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="question" class="question-screen">
+            <div class="heart">💖</div>
+            <h1>Will you be my Valentine?</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes! 💕</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="celebration" class="celebration">
+            <div class="heart">💖</div>
+            <h2>YAY! 🎉</h2>
+            <p>I knew you'd say yes!</p>
+            <div class="heart">❤️ 💕 💖 💗 💝</div>
+            <div class="gif-container">
+                <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" 
+                     alt="Happy celebration" 
+                     onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'font-size: 4em;\'>🎊 💖 🎉 ✨ 💕</div>'">
+            </div>
+        </div>
+    </div>
+
+    <div class="hearts-fall" id="heartsFall"></div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionScreen = document.getElementById('question');
+        const celebrationScreen = document.getElementById('celebration');
+        const heartsFall = document.getElementById('heartsFall');
+
+        // Track the scale of the no button
+        let noBtnScale = 1;
+        const shrinkAmount = 0.05; // Shrink by only 5% each time
+        const minScale = 0.5; // Stop at 50% of original size
+
+        // Detect if device is mobile
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+        // Function to move the "No" button
+        function moveNoButton(event) {
+            // Prevent default behavior on mobile
+            if (event) {
+                event.preventDefault();
+            }
+
+            // Shrink the button only if it's still bigger than the minimum
+            if (noBtnScale > minScale) {
+                noBtnScale -= shrinkAmount;
+                noBtnScale = Math.max(noBtnScale, minScale);
+                noBtn.style.transform = `scale(${noBtnScale})`;
+            }
+
+            // Add the "moving" class to make it position: fixed
+            noBtn.classList.add('moving');
+            
+            // Get button dimensions accounting for scale
+            const btnWidth = noBtn.offsetWidth * noBtnScale;
+            const btnHeight = noBtn.offsetHeight * noBtnScale;
+            
+            // Calculate safe boundaries with padding
+            const padding = 20;
+            const maxX = window.innerWidth - btnWidth - padding;
+            const maxY = window.innerHeight - btnHeight - padding;
+            
+            // Generate random position within safe boundaries
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Desktop events
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('mousemove', moveNoButton);
+        
+        // Mobile/touch events
+        noBtn.addEventListener('touchstart', moveNoButton);
+        noBtn.addEventListener('touchmove', moveNoButton);
+
+        // Prevent accidental clicks on the no button
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // "Yes" button click handler
+        yesBtn.addEventListener('click', () => {
+            questionScreen.style.display = 'none';
+            celebrationScreen.classList.add('active');
+            createFallingHearts();
+        });
+
+        // Create falling hearts animation
+        function createFallingHearts() {
+            const heartEmojis = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+            const heartCount = isMobile ? 20 : 30; // Fewer hearts on mobile for better performance
+            
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'falling-heart';
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    heartsFall.appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100);
+            }
+        }
+
+        // Prevent page scrolling on mobile when interacting
+        document.body.addEventListener('touchmove', function(e) {
+            if (e.target === noBtn || e.target.closest('.buttons')) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
